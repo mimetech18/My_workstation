@@ -1,0 +1,2 @@
+add chain=Priority disabled=no rule="set bgp-local-pref 800; set distance 1; accept;"
+add chain=Priority disabled=no rule="reject;"

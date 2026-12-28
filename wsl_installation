@@ -1,0 +1,4 @@
+wsl --list --online
+wsl --install -d Debian
+wsl -d ubuntu
+wsl -l -v
