@@ -1,0 +1,61 @@
+/ip firewall address-list
+add address=23.246.0.0/16 list=Fast
+add address=45.57.0.0/16 list=Fast
+add address=182.79.0.0/16 list=Fast
+add address=104.79.0.0/16 list=Fast
+add address=118.214.0.0/16 list=Fast
+add address=23.47.232.0/24 list=Fast
+add address=151.101.154.0/24 list=Fast
+add address=189.240.64.0/21 list=Fast
+add address=184.26.74.0/24 list=Fast
+add address=104.69.163.0/24 list=Fast
+add address=104.69.160.0/22 list=Fast
+add address=23.76.235.0/24 list=Fast
+add address=193.108.91.0/24 list=Fast
+add address=2.22.230.0/24 list=Fast
+add address=84.26.161.0/24 list=Fast
+add address=23.74.25.0/24 list=Fast
+add address=2.16.130.0/24 list=Fast
+add address=104.118.100.0/24 list=Fast
+add address=23.0.221.0/24 list=Fast
+add address=23.246.0.0/18 list=Fast
+add address=23.14.201.66 list=Fast
+add address=202.150.221.0/24 comment=sg list=Fast
+add address=103.12.172.0/22 list=Fast
+add address=202.166.127.78 list=Fast
+add address=182.79.223.0/24 list=Fast
+add address=182.79.161.0/24 list=Fast
+add address=45.57.51.0/24 list=Fast
+add address=192.119.20.0/24 list=Fast
+add address=192.119.23.0/24 list=Fast
+add address=61.246.223.37 list=Fast
+add address=182.79.164.0/24 list=Fast
+add address=45.57.0.0/17 list=Fast
+add address=64.120.128.0/17 list=Fast
+add address=66.197.128.0/17 list=Fast
+add address=185.2.220.0/22 list=Fast
+add address=185.9.188.0/22 list=Fast
+add address=198.9.188.0/22 list=Fast
+add address=104.103.49.0/24 list=Fast
+add address=198.38.96.0/19 list=Fast
+add address=37.77.184.0/21 list=Fast
+add address=151.101.2.0/24 comment="Spped Test SG" list=Fast
+add address=23.76.229.0/24 list=Fast
+add address=45.57.50.0/24 list=Fast
+add address=23.246.54.0/24 list=Fast
+add address=23.246.55.0/24 list=Fast
+
+/ip firewall mangle
+add action=mark-connection chain=prerouting dst-address-list=Fast \
+new-connection-mark=Fast_IN
+add action=mark-packet chain=prerouting connection-mark=Fast_IN \
+dst-address-list=Fast new-packet-mark=Fast
+add action=mark-packet chain=prerouting connection-mark=Fast_IN \
+new-packet-mark=Fast passthrough=no src-address-list=Fast
+
+/queue type
+add kind=pcq name=Fast.com-dn pcq-classifier=dst-address pcq-rate=50M
+add kind=pcq name=Fast.COM-UP pcq-classifier=src-address pcq-rate=100M
+/queue simple
+add max-limit=500M/500M name=Fast.com packet-marks=Fast queue=\
+Fast.COM-UP/Fast.com-dn target=""
